@@ -1,0 +1,38 @@
+[
+  {
+    "arm": "A",
+    "round": 1,
+    "status": 0,
+    "wallMs": 163062.52967000002,
+    "cpuMs": 1793909.9999999998,
+    "peakTreeRssKb": 6641976,
+    "singleRssKb": 6003580,
+    "filesLine": "1880 passed (1880)",
+    "testsLine": "18630 passed | 4 expected fail | 3 skipped (18637)",
+    "durationLine": "162.31s (import 63%, tests 21%, transform 11%, setup 5%, worker 1%)"
+  },
+  {
+    "arm": "C",
+    "round": 1,
+    "status": 1,
+    "wallMs": 119738.720546,
+    "cpuMs": 329260,
+    "peakTreeRssKb": 14798988,
+    "singleRssKb": 3027616,
+    "filesLine": "245 failed | 1635 passed (1880)",
+    "testsLine": "378 failed | 18252 passed | 4 expected fail | 3 skipped (18637)",
+    "durationLine": "119.22s"
+  },
+  {
+    "arm": "E",
+    "round": 1,
+    "status": 1,
+    "wallMs": 105827.55671199999,
+    "cpuMs": 389940,
+    "peakTreeRssKb": 16530048,
+    "singleRssKb": 16205952,
+    "filesLine": "589 failed | 1291 passed (1880)",
+    "testsLine": "1194 failed | 17436 passed | 4 expected fail | 3 skipped (18637)",
+    "durationLine": "105.00s"
+  }
+]

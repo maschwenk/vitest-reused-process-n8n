@@ -1,0 +1,59 @@
+Node: v26.13.0
+Vitest: 5.0.1
+n8n: edb2c67da02478eae95830a6df0592435b1c0355
+Repro: arms=A,C,E rounds=1 maxWorkers=12 maxHeapMb=1024 vitestArgs=-
+Warming up (1 untimed run of arm A)...
+  wall=162.71s cpu=1783.45s treeRSS=6.37GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+Round 1/1: A -> C -> E
+  arm=A status=0 wall=163.06s cpu=1793.91s treeRSS=6.33GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 162.31s (import 63%, tests 21%, transform 11%, setup 5%, worker 1%)
+  arm=C status=1 wall=119.74s cpu=329.26s treeRSS=14.11GiB | files 245 failed | 1635 passed (1880) | tests 378 failed | 18252 passed | 4 expected fail | 3 skipped (18637)
+    Duration 119.22s
+  arm=E status=1 wall=105.83s cpu=389.94s treeRSS=15.76GiB | files 589 failed | 1291 passed (1880) | tests 1194 failed | 17436 passed | 4 expected fail | 3 skipped (18637)
+    Duration 105.00s
+
+=== Summary (median, min–max) ===
+Arm A: wall=163.06s (163.06–163.06s) | cpu=1793.91s (1793.91–1793.91s) | peakTreeRSS=6.33 GiB (6.33–6.33 GiB)
+Arm C: wall=119.74s (119.74–119.74s) | cpu=329.26s (329.26–329.26s) | peakTreeRSS=14.11 GiB (14.11–14.11 GiB)
+Arm E: wall=105.83s (105.83–105.83s) | cpu=389.94s (389.94–389.94s) | peakTreeRSS=15.76 GiB (15.76–15.76 GiB)
+
+=== Per-test results vs arm A (separate runs with the JSON reporter) ===
+  verify arm=A status=0 wall=165.60s cpu=1795.13s treeRSS=6.56GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+  verify arm=C status=1 wall=60.45s cpu=324.86s treeRSS=13.35GiB | files 310 failed | 1570 passed (1880) | tests 459 failed | 18171 passed | 4 expected fail | 3 skipped (18637)
+  verify arm=E status=1 wall=109.74s cpu=455.92s treeRSS=14.35GiB | files 650 failed | 1230 passed (1880) | tests 1283 failed | 17347 passed | 4 expected fail | 3 skipped (18637)
+  Arm C vs A: 459 test differences (of 18637), 310 file differences (of 1880)
+    nodes/AgentChannelApproval/AgentChannelApproval.test.ts: A passed, C failed
+    credentials/test/FigmaOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/GoogleBigQueryOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/GoogleCalendarOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/GoogleCloudStorageOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/GumroadOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/MicrosoftExcelOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/MicrosoftOutlookOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/MicrosoftToDoOAuth2Api.credentials.test.ts: A passed, C failed
+    credentials/test/SnowflakeOAuth2Api.credentials.test.ts: A passed, C failed
+    nodes/Airtable/test/requestUrls.workflow.test.ts: A passed, C failed
+    nodes/Asana/test/Asana.node.test.ts: A passed, C failed
+    nodes/Aws/test/AwsSnsTriggerHelpers.test.ts: A passed, C failed
+    nodes/Aws/test/requests.workflow.test.ts: A passed, C failed
+    nodes/Beeminder/test/Beeminder.node.test.ts: A passed, C failed
+    ...and 295 more
+  Arm E vs A: 1291 test differences (of 18637), 650 file differences (of 1880)
+    utils/__tests__/webhook-signature-verification.test.ts: A passed, E failed
+    credentials/test/ConfluenceCloudOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/FigmaOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/FreshdeskOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/GoogleBigQueryOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/GoogleCalendarOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/GoogleCloudStorageOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/GoogleSheetsOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/GumroadOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/JiraSoftwareCloudOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/MicrosoftExcelOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/MicrosoftOneDriveOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/MicrosoftOutlookOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/MicrosoftTeamsOAuth2Api.credentials.test.ts: A passed, E failed
+    credentials/test/MicrosoftToDoOAuth2Api.credentials.test.ts: A passed, E failed
+    ...and 635 more
+
+Saved samples, summary and per-test diffs to /home/ubuntu/vitest-reused-process-n8n/results/broken
