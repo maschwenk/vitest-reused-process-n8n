@@ -70,6 +70,7 @@ if [[ ! -f "$BUILT_MARKER" ]]; then
 fi
 
 echo "Node: $(node -v)"
+echo "pnpm: $(cd "$REPO_DIR" && pnpm --version)"
 echo "Vitest: $(node -p "require('$REPO_DIR/packages/nodes-base/node_modules/vitest/package.json').version")"
 echo "n8n: $(git -C "$REPO_DIR" rev-parse HEAD)"
 

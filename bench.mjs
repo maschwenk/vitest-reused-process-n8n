@@ -233,10 +233,10 @@ function median(vals) {
   return s.length % 2 === 1 ? s[mid] : (s[mid - 1] + s[mid]) / 2
 }
 
+// rotate the arm order each round so every arm runs in every position (A,D then D,A, ...)
 function buildOrder(roundIndex, list) {
   const rot = roundIndex % list.length
-  const rotated = [...list.slice(rot), ...list.slice(0, rot)]
-  return roundIndex % 2 === 1 ? rotated.reverse() : rotated
+  return [...list.slice(rot), ...list.slice(0, rot)]
 }
 
 function loadReport(jsonPath) {
