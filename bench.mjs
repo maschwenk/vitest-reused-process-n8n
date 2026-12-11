@@ -21,7 +21,7 @@ function getArg(name, fallback) {
 
 const repoDir = realpathSync(path.resolve(getArg('repo', '.work/n8n')))
 const reproDir = path.resolve(import.meta.dirname)
-const arms = getArg('arms', 'A,D').split(',').map((s) => s.trim().toUpperCase())
+const arms = getArg('arms', 'A,D,R').split(',').map((s) => s.trim().toUpperCase())
 const rounds = Number(getArg('rounds', '3'))
 const maxWorkers = Number(getArg('max-workers', '12'))
 const maxHeapMb = Number(getArg('max-heap-mb', '1024'))
@@ -34,6 +34,7 @@ const pkgDir = path.join(repoDir, 'packages/nodes-base')
 const configPath = path.join(pkgDir, 'vite.config.ts')
 const origConfig = readFileSync(configPath, 'utf8')
 const resetDest = path.join(pkgDir, 'test/reset-shared-state.ts')
+const resetModulesDest = path.join(pkgDir, 'test/reset-modules.ts')
 
 const poolDir = path.join(repoDir, '.repro-pool')
 mkdirSync(poolDir, { recursive: true })
@@ -42,6 +43,7 @@ copyFileSync(path.join(reproDir, 'recyclingForksPool.ts'), path.join(poolDir, 'r
 function restore() {
   writeFileSync(configPath, origConfig)
   rmSync(resetDest, { force: true })
+  rmSync(resetModulesDest, { force: true })
   rmSync(poolDir, { recursive: true, force: true })
 }
 
@@ -64,8 +66,11 @@ function replaceOrThrow(src, pattern, replacement, label) {
 // C: reused-process pool, no reset file
 // D: reused-process pool + reset-shared-state.ts first in setupFiles
 // E: plain isolate: false on n8n's threads pool, no reset file
+// R: isolate: false on forks, reset-modules.ts (vi.resetModules()) and
+//    reset-shared-state.ts first in setupFiles, no custom pool
 function applyArm(arm) {
   rmSync(resetDest, { force: true })
+  rmSync(resetModulesDest, { force: true })
   if (arm === 'A') {
     writeFileSync(configPath, origConfig)
     return
@@ -99,7 +104,20 @@ function applyArm(arm) {
     )
     return
   }
-  throw new Error(`Unknown arm "${arm}". Expected one of A, C, D, E.`)
+  if (arm === 'R') {
+    copyFileSync(path.join(reproDir, 'reset-modules.ts'), resetModulesDest)
+    copyFileSync(path.join(reproDir, 'reset-shared-state.ts'), resetDest)
+    let patched = replaceOrThrow(origConfig, `pool: 'threads',`, `pool: 'forks',\n\t\tisolate: false,`, 'arm R pool')
+    patched = replaceOrThrow(
+      patched,
+      `setupFiles: ['./test/setup.ts'],`,
+      `setupFiles: ['./test/reset-modules.ts', './test/reset-shared-state.ts', './test/setup.ts'],`,
+      'arm R setupFiles',
+    )
+    writeFileSync(configPath, patched)
+    return
+  }
+  throw new Error(`Unknown arm "${arm}". Expected one of A, C, D, E, R.`)
 }
 
 function sampleTreeRssKb(rootPid) {

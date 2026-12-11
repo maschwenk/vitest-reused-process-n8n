@@ -1,32 +1,42 @@
 Node: v26.13.0
+pnpm: 12.4.2
 Vitest: 5.0.1
 n8n: edb2c67da02478eae95830a6df0592435b1c0355
-Repro: arms=A,D rounds=3 maxWorkers=12 maxHeapMb=1024 vitestArgs=-
+Repro: arms=A,D,R rounds=3 maxWorkers=12 maxHeapMb=1024 vitestArgs=-
 Warming up (1 untimed run of arm A)...
-  wall=160.98s cpu=1784.92s treeRSS=6.75GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-Round 1/3: A -> D
-  arm=A status=0 wall=163.59s cpu=1791.22s treeRSS=6.74GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-    Duration 162.86s (import 63%, tests 21%, transform 11%, setup 5%, worker 1%)
-  arm=D status=0 wall=39.79s cpu=329.53s treeRSS=14.69GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-    Duration 39.37s
-Round 2/3: A -> D
-  arm=A status=0 wall=163.30s cpu=1784.81s treeRSS=6.68GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-    Duration 162.59s (import 63%, tests 21%, transform 11%, setup 5%, worker 1%)
-  arm=D status=0 wall=39.70s cpu=331.65s treeRSS=13.20GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-    Duration 39.23s
-Round 3/3: A -> D
-  arm=A status=0 wall=164.51s cpu=1787.70s treeRSS=6.55GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-    Duration 163.63s (import 63%, tests 21%, transform 11%, setup 5%, worker 1%)
-  arm=D status=0 wall=39.11s cpu=327.67s treeRSS=14.36GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-    Duration 38.70s
+  wall=168.80s cpu=1873.08s treeRSS=5.73GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+Round 1/3: A -> D -> R
+  arm=A status=0 wall=172.68s cpu=1889.64s treeRSS=6.77GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 171.90s (import 63%, tests 21%, transform 11%, setup 5%, worker 1%)
+  arm=D status=0 wall=40.85s cpu=345.60s treeRSS=12.93GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 40.39s
+  arm=R status=0 wall=40.14s cpu=324.77s treeRSS=27.54GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 39.63s
+Round 2/3: D -> R -> A
+  arm=D status=0 wall=40.69s cpu=345.26s treeRSS=13.56GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 40.23s
+  arm=R status=0 wall=40.06s cpu=321.94s treeRSS=30.17GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 39.56s
+  arm=A status=0 wall=171.42s cpu=1889.70s treeRSS=6.69GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 170.67s (import 63%, tests 20%, transform 11%, setup 5%, worker 1%)
+Round 3/3: R -> A -> D
+  arm=R status=0 wall=40.15s cpu=324.59s treeRSS=29.48GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 39.64s
+  arm=A status=0 wall=171.59s cpu=1891.76s treeRSS=6.72GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 170.78s (import 63%, tests 21%, transform 11%, setup 5%, worker 1%)
+  arm=D status=0 wall=40.54s cpu=346.18s treeRSS=12.97GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+    Duration 40.08s
 
 === Summary (median, min–max) ===
-Arm A: wall=163.59s (163.30–164.51s) | cpu=1787.70s (1784.81–1791.22s) | peakTreeRSS=6.68 GiB (6.55–6.74 GiB)
-Arm D: wall=39.70s (39.11–39.79s) | cpu=329.53s (327.67–331.65s) | peakTreeRSS=14.36 GiB (13.20–14.69 GiB)
+Arm A: wall=171.59s (171.42–172.68s) | cpu=1889.70s (1889.64–1891.76s) | peakTreeRSS=6.72 GiB (6.69–6.77 GiB)
+Arm D: wall=40.69s (40.54–40.85s) | cpu=345.60s (345.26–346.18s) | peakTreeRSS=12.97 GiB (12.93–13.56 GiB)
+Arm R: wall=40.14s (40.06–40.15s) | cpu=324.59s (321.94–324.77s) | peakTreeRSS=29.48 GiB (27.54–30.17 GiB)
 
 === Per-test results vs arm A (separate runs with the JSON reporter) ===
-  verify arm=A status=0 wall=163.46s cpu=1784.76s treeRSS=5.55GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
-  verify arm=D status=0 wall=39.77s cpu=330.92s treeRSS=13.96GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+  verify arm=A status=0 wall=173.14s cpu=1893.13s treeRSS=6.60GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+  verify arm=D status=0 wall=40.95s cpu=345.52s treeRSS=13.59GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
+  verify arm=R status=0 wall=40.19s cpu=316.22s treeRSS=25.48GiB | files 1880 passed (1880) | tests 18630 passed | 4 expected fail | 3 skipped (18637)
   Arm D vs A: 0 test differences (of 18637), 0 file differences (of 1880)
+  Arm R vs A: 0 test differences (of 18637), 0 file differences (of 1880)
 
 Saved samples, summary and per-test diffs to /home/ubuntu/vitest-reused-process-n8n/results/run

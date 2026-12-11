@@ -6,10 +6,11 @@ set -euo pipefail
 # Linux only. Needs git, Node 26+, pnpm 12.4+, and GNU /usr/bin/time.
 #
 # Arms: A n8n as is, D pool + reset-shared-state.ts,
+#       R isolate: false on forks + reset-modules.ts (vi.resetModules()) + reset-shared-state.ts, no pool,
 #       C pool without the reset file, E plain isolate: false (no pool, no reset file)
 #
 # Examples:
-#   ./run-repro.sh                                  # A and D, 3 rounds, 12 workers
+#   ./run-repro.sh                                  # A, D and R, 3 rounds, 12 workers
 #   ./run-repro.sh --arms A,C,D,E --rounds 1        # also show what breaks without the reset file
 #   ./run-repro.sh --max-workers 8 --max-heap-mb 512
 #   ./run-repro.sh --arms A,D --rounds 1 --vitest-args '--sequence.shuffle.files --sequence.seed=101'
@@ -19,7 +20,7 @@ N8N_SHA="edb2c67da02478eae95830a6df0592435b1c0355"
 WORK_DIR="${WORK_DIR:-$SCRIPT_DIR/.work}"
 REPO_DIR="$WORK_DIR/n8n"
 
-ARMS="A,D"
+ARMS="A,D,R"
 ROUNDS="3"
 MAX_WORKERS="12"
 MAX_HEAP_MB="1024"
@@ -35,7 +36,7 @@ while [[ $# -gt 0 ]]; do
     --vitest-args) VITEST_ARGS="$2"; shift 2 ;;
     --out-dir) OUT_DIR="$2"; shift 2 ;;
     -h|--help)
-      sed -n '4,16p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '4,17p' "$0" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
